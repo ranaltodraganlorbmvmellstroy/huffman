@@ -29,7 +29,7 @@ symbol - байт/символ, freq - его частота
 возвращает укаатель на выделенный узел
 */
 Node* create_node(unsigned char symbol, uint64_t freq) {
-Node* n = (Node*)malloc(sizeof(Node));    // выделяем память под структуру Node
+Node* n = malloc(sizeof(Node));    // выделяем память под структуру Node
 if (!n) {// проверяем успешность выделения
 perror("malloc");// печатаем причину сбоя
 exit(1);                              // аварийно завршаем - без памяти ничего не сделаем
@@ -44,11 +44,11 @@ return n;// возвращаем указатель на созданный уз
 
 /* Создать пустую минимальную кучу с начальной vmesimost */
 MinHeap* create_minheap(int vmesimost) {
-MinHeap* h = (MinHeap*)malloc(sizeof(MinHeap));  // выделяем память под MinHeap
+MinHeap* h = malloc(sizeof(MinHeap));  // выделяем память под MinHeap
 if (!h) { perror("malloc"); exit(1); }
 h->size = 0;// пока элементов 0
 h->vmesimost = vmesimost > 0 ? vmesimost : 4;      // если vmesimost некорректен - ставим запас
-h->array = (Node**)malloc(sizeof(Node*) * h->vmesimost); // выделяем масасив указателей
+h->array = malloc(sizeof(Node*) * h->vmesimost); // выделяем масасив указателей
 if (!h->array) { perror("malloc"); exit(1); }
 return h;
 }
@@ -86,7 +86,7 @@ min_heapify(h, smallest);// рекурсивно продолжаем для п�
 void vstavka_heap(MinHeap* h, Node* node) {
 if (h->size == h->vmesimost) {// если массив заполнен - расширяем
 h->vmesimost *= 2;// увеличиваем вдвое
-h->array = (Node**)realloc(h->array, sizeof(Node*) * h->vmesimost);
+h->array = realloc(h->array, sizeof(Node*) * h->vmesimost);
 if (!h->array) { perror("realloc"); exit(1); }
 }
 int i = h->size++;// позиция для встаквки - конец текущего диапазона
@@ -471,4 +471,5 @@ return 1;
         fprintf(stderr, "Unknown mode '%s'. Use 'encode' or 'decode'.\n", argv[1]);
     return 1;
     }
+
 }
